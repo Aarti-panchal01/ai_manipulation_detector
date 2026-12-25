@@ -39,4 +39,4 @@ The first start downloads a model of about 1.6 GB. Your audio is sent to Google 
 
 **Where it stands.** Finished as a first experiment. The screenshot shows the upload page. I haven't rerun the analysis since 2025, and its results were never tested.
 
-MIT licence. Built by [Aarti Panchal](https://aarti-panchal.site).
+MIT licence. Built by [Aarti Panchal](https://aarrtiiflux.me).
