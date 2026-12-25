@@ -1,68 +1,42 @@
-# 🧠 AI Manipulation Detector  
-*Detect persuasive or manipulative intent in speech and text using AI.*
+# AI Manipulation Detector
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Build](https://img.shields.io/badge/status-prototype-lightgrey)
-![Python](https://img.shields.io/badge/python-3.8%2B-blue)
+**My first AI project (March 2025): upload a voice clip, get the words back, and see which persuasion tactics they might use.**
 
----
+![The upload page](docs/home.png)
 
-## 🔍 Overview
+## What it does
 
-**AI Manipulation Detector** is an AI-powered tool that takes **voice input**, transcribes it using **OpenAI Whisper**, and analyzes the resulting text to detect **persuasive**, **manipulative**, or **emotionally biased** language.
+1. You upload a WAV, MP3 or FLAC file.
+2. It turns the speech into text with Google's speech recognition.
+3. A ready-made model (`facebook/bart-large-mnli`) scores the text against ten labels, such as guilt-tripping, fear-mongering and scarcity.
+4. You get the text, the language, the mood, the labels with their scores, and a PDF report.
 
-It is designed to raise awareness of subtle psychological techniques used in conversations — from marketing to everyday interactions.
+It's a Flask app. An earlier version of this page mentioned Whisper, FastAPI and custom-trained models. The app here doesn't use those: `run_whisper.py` was only an experiment.
 
----
+## Run it
 
-## ✨ Features
-
-- 🎤 **Speech-to-text transcription** (OpenAI Whisper)
-- 💬 **Text classification** for manipulation techniques
-- 📊 **Scoring system** indicating persuasion intensity
-- 🧠 Uses **RoBERTa** + custom-trained models
-- 🌐 **API-powered backend** (FastAPI)
-- 🖥️ Simple frontend for interactive testing
-
----
-
-## 💡 Use Cases
-
-- Personal awareness in conversations
-- Educational tool for communication analysis
-- Ethical AI research
-- Real-time transcription + sentiment inspection
-
----
-
-## ⚙️ Tech Stack
-
-| Component        | Tool / Framework            |
-|------------------|-----------------------------|
-| Speech-to-Text   | OpenAI Whisper              |
-| NLP Model        | Hugging Face Transformers (RoBERTa) |
-| Backend API      | FastAPI                     |
-| Frontend         | HTML / JavaScript           |
-| Deployment Ready | ✅ (Locally or on Cloud)    |
-
----
-
-## 🚀 Getting Started
-
-## 1. Clone the Repository
-git clone https://github.com/Aarti-panchal01/ai_manupulation_detector.git
-cd ai_manupulation_detector
-
-## 2. Set Up Python Environment
-python -m venv venv
-source venv/bin/activate  # or venv\Scripts\activate on Windows
+```bash
 pip install -r requirements.txt
+python app.py      # http://localhost:5000
+```
 
-## 3. Run the App
-uvicorn main:app --reload
----
+The first start downloads a model of about 1.6 GB. Your audio is sent to Google to be turned into text. The app runs in debug mode, so keep it on your own machine.
 
-## 🙋‍♀️ Author
-Made with 💡 and curiosity by Aarti Panchal
-GitHub: @Aarti-panchal01
+## The story
 
+**Why I built it.** I wanted to know if software could spot pressure tactics in sales calls and everyday talk.
+
+**What I learned**
+
+- How to connect a speech model to a text model
+- "Manipulation" needs a clear definition, and examples labelled by people, before any model can find it
+- A score on a screen looks like proof even when nobody has tested it
+
+**With more time**
+
+- Write down what counts as each tactic and have several people label real examples
+- Measure how often the model is wrong before showing anyone a score
+
+**Where it stands.** Finished as a first experiment. The screenshot shows the upload page. I haven't rerun the analysis since 2025, and its results were never tested.
+
+MIT licence. Built by [Aarti Panchal](https://aarti-panchal.site).
